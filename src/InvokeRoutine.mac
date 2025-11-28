@@ -1,0 +1,7 @@
+ROUTINE InvokeRoutine
+InvokeRoutine
+ //Set exercicio1 = "Chamando exercicio1"
+ W "Inovando primeiro exercicio!", ! 
+ 
+ Do ^Exercicio1(2,20)
+Quit 

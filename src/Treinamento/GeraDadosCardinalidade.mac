@@ -1,0 +1,69 @@
+ROUTINE Treinamento.GeraDadosCardinalidade
+TreinamentoGeraDadosCardinalidade 
+
+    Kill ^Treinamento.Data.UsuarioD
+    Kill ^Treinamento.Data.PerfilD
+    Kill ^Treinamento.Data.NivelD
+
+    
+    Set nivelNome(1) = "Acesso Total"
+    Set nivelNome(2) = "Acesso Gerente"
+    Set nivelNome(3) = "Acesso Coordenador"
+
+    For i=1:1:3 {
+        Set nivel(i) = ##class(Treinamento.Data.Nivel).%New()
+        Set nivel(i).Codigo = i
+        Set nivel(i).NomeNivel = nivelNome(i)
+
+        Set sc = nivel(i).%Save()
+        If sc<0 {
+            Do $System.Status.DisplayError(sc)
+            Quit
+        }
+    }
+   
+    Set perfilNome(1) = "Diretor"
+    Set perfilNome(2) = "Gerente"
+    Set perfilNome(3) = "Coordenador"
+
+    For i=1:1:3 {
+        Set perfil(i) = ##class(Treinamento.Data.Perfil).%New()
+        Set perfil(i).Codigo = i
+        Set perfil(i).NomePerfil = perfilNome(i)
+        Set perfil(i).Nivel = nivel(i)
+
+        Set sc = perfil(i).%Save()
+        If sc<0 {
+            Do $System.Status.DisplayError(sc)
+            Quit
+        }
+    }
+  
+    Set nome(1) = "Diretor"
+    Set nome(2) = "Gerente"
+    Set nome(3) = "Coordenador"
+
+    Set sobrenome(1) = "Silva"
+    Set sobrenome(2) = "Aquino"
+    Set sobrenome(3) = "Soares"
+
+    Set email(1) = "diretor@exemplo.com"
+    Set email(2) = "gerente@exemplo.com"
+    Set email(3) = "coordenador@exemplo.com"
+
+    For i=1:1:3 {
+        Set usuario = ##class(Treinamento.Data.Usuario).%New()
+        Set usuario.Nome = nome(i)
+        Set usuario.SobreNome = sobrenome(i)
+        Set usuario.Sexo = "M"
+        Set usuario.Email = email(i)
+        Set usuario.Perfil = perfil(i)
+
+        Set sc = usuario.%Save()
+        If sc<0 {
+            Do $System.Status.DisplayError(sc)
+            Quit
+        }
+    }
+    Write !,"Dados gerados com sucesso!",!
+    Quit

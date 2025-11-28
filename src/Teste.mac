@@ -1,0 +1,4 @@
+ROUTINE Teste
+Teste
+ Set teste = "Olá Mundo!"
+ Write teste 
